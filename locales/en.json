@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "Hi, I'm",
+    "subtitle": "Front-end Developer & Software Engineer",
+    "cta": {
+      "viewProjects": "View Projects",
+      "contactMe": "Contact Me",
+      "downloadCV": "Download CV"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "description": "I'm a passionate front-end developer with a love for modern technologies, specializing in building exceptional user experiences using the latest tools and technologies."
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Technologies & Tools I Use"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Some of My Best Work",
+    "viewAll": "View All Projects",
+    "liveDemo": "Live Demo",
+    "github": "GitHub",
+    "techStack": "Tech Stack"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Have a project? Let's talk!",
+    "email": "Email",
+    "location": "Location",
+    "social": "Follow me on"
+  },
+  "footer": {
+    "copyright": "© 2024 All rights reserved",
+    "builtWith": "Built with"
+  }
+}
+

@@ -1,96 +1,149 @@
+# Personal Profile - Next.js & Supabase
 
-link of website: https://bahaa-mustafa.vercel.app/
+A complete personal profile website built with Next.js 14, TypeScript, Tailwind CSS, and Supabase.
 
-# Frontend Mentor - Social links profile
+## Features
 
-![Design preview for the Social links profile coding challenge](./preview.jpg)
+- **Profile Management**: Create and manage your personal profile with avatar, bio, title, and location
+- **Projects Portfolio**: Showcase your projects with images, descriptions, tech stack, and links
+- **Skills Display**: Organize skills by category (frontend, backend, tools, other)
+- **Social Links**: Add and manage social media and external links
+- **Dashboard**: Secure admin dashboard to manage all content
+- **Image Upload**: Upload images to Supabase Storage for avatars and project images
+- **Authentication**: Secure login/logout using Supabase Auth
+- **Dark Theme**: Beautiful dark theme matching the original design
 
-## Welcome! 👋
+## Tech Stack
 
-Thanks for checking out this front-end coding challenge.
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Supabase** (Database, Storage, Authentication)
+- **React 18**
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Getting Started
 
-**To do this challenge, you need a basic understanding of HTML and CSS.**
+### Prerequisites
 
-## The challenge
+- Node.js 18+ installed
+- A Supabase account (free tier works)
 
-Your challenge is to build out this social links profile and get it looking as close to the design as possible.
+### Installation
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-Your users should be able to: 
+2. **Set up Supabase**:
+   - Follow the instructions in `README-SUPABASE.md` to:
+     - Create a Supabase project
+     - Run the SQL schema (`supabase/schema.sql`)
+     - Create storage buckets
+     - Set up authentication
 
-- See hover and focus states for all interactive elements on the page
+3. **Configure environment variables**:
+   - Copy `.env.local.example` to `.env.local`
+   - Fill in your Supabase credentials:
+     ```
+     NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+     SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+     ```
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Where to find everything
+5. **Open your browser**:
+   - Visit [http://localhost:3000](http://localhost:3000)
+   - Visit [http://localhost:3000/auth/login](http://localhost:3000/auth/login) to access the dashboard
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+## Project Structure
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+```
+/
+├── app/
+│   ├── page.tsx              # Home page (public profile)
+│   ├── about/
+│   │   └── page.tsx          # About page
+│   ├── projects/
+│   │   └── page.tsx          # All projects page
+│   ├── dashboard/            # Admin dashboard (protected)
+│   │   ├── profile/          # Profile management
+│   │   ├── projects/         # Projects management
+│   │   ├── skills/           # Skills management
+│   │   └── social-links/     # Social links management
+│   ├── api/                  # API routes
+│   │   ├── profile/
+│   │   ├── projects/
+│   │   ├── skills/
+│   │   ├── social-links/
+│   │   └── upload/
+│   └── auth/
+│       └── login/            # Login page
+├── lib/
+│   ├── supabase/             # Supabase clients
+│   └── auth.ts               # Auth utilities
+├── types/
+│   └── index.ts              # TypeScript types
+└── supabase/
+    └── schema.sql            # Database schema
+```
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## Usage
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+### Dashboard Access
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+1. Create an account in Supabase Authentication (Email provider)
+2. Login at `/auth/login`
+3. Access the dashboard at `/dashboard`
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### Managing Content
 
-## Building your project
+- **Profile**: Add/edit your name, title, location, bio, and avatar
+- **Projects**: Add projects with images, descriptions, tech stack, and links
+- **Skills**: Add skills organized by category
+- **Social Links**: Add social media and external links with custom order
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### Public Pages
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- `/` - Main profile page
+- `/about` - Detailed about page with skills
+- `/projects` - Full projects portfolio
 
-## Deploying your project
+## Deployment
 
-As mentioned above, there are many ways to host your project for free. Our recommend hosts are:
+### Vercel (Recommended)
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+### Other Platforms
 
-## Create a custom `README.md`
+The app can be deployed to any platform that supports Next.js:
+- Netlify
+- Railway
+- AWS Amplify
+- etc.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+Make sure to set the environment variables in your deployment platform.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+## Environment Variables
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Your Supabase service role key (server-side only) |
 
-## Submitting your solution
+## License
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+This project is open source and available under the MIT License.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+## Author
 
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+Bahaa Badr - [GitHub](https://github.com/bahaa-mustafa)
