@@ -45,7 +45,7 @@ a {
     margin: 0 auto;
     background-color: var(--gray-800);
     padding: 1.75rem;
-    height: 500px;
+    min-height: 500px;
     align-items: center;
     justify-content: center;
     border-radius: 15px;
@@ -84,7 +84,11 @@ a {
     transition: background 0.3s ease, color 0.3s ease;
     border-width: 0;
     font-weight: 700;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
 }
 
 .contacts button:hover {
@@ -113,6 +117,10 @@ a {
 .info p{
     font-weight: 400;
     font-size: .75rem;
+}
+
+.contacts button i {
+    font-size: 1rem;
 }
 
 .attribution {
